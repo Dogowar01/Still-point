@@ -5,10 +5,11 @@ A private, offline-first daily wellbeing app. No accounts, external AI APIs, ana
 1. Open Settings → Pages in this repository.
 2. Choose Deploy from a branch, main, /(root), and Save.
 3. When GitHub reports the site is live, open its published URL in Safari on iPhone. Share → Add to Home Screen.
-4. In Stillpoint Settings, download the recurring calendar reminder or create a daily 7:30 am reminder manually in Apple Reminders with the website link. The static site does not deliver native scheduled push notifications.
+4. If an old home-screen icon persists, export a private backup before removing and re-adding the web app. Restore the backup if needed.
+5. In Stillpoint Settings, download the recurring calendar reminder or create a daily 7:30 am reminder manually in Apple Reminders with the website link. The static site does not deliver native scheduled push notifications.
 
 ## Content and privacy
-Starter library: 60 original mood-based affirmations, 31 wisdom stories (traditional retellings and explicitly labelled original Buddhist-inspired stories), 31 Chinese proverbs and classical sayings, 31 journal prompts and 8 guided meditations. The app remembers used items and prioritises unseen items in each pool; once exhausted, it uses the least recently selected item. Mood-based pools may exhaust sooner. Content stays stable within the day for the same mood. Future packs should append items without reordering existing IDs. Bump the service worker cache version when changing app files.
+Expanded library: 260 original mood-based affirmations, 100 wisdom stories (traditional retellings and explicitly labelled original Buddhist-inspired stories), 108 Chinese proverbs, classical sayings and poetry excerpts, 110 journal prompts and 20 guided meditations. The app remembers used items and prioritises unseen items in each pool; once exhausted, it uses the least recently selected item. Affirmations prioritise unseen content in the selected mood, then unseen content in compatible moods before repeating. The Chinese translations are loose English renderings and individual attributions have not undergone scholarly source verification. Content stays stable within the day for the same mood. Future packs should append items without reordering existing IDs. Bump the service worker cache version when changing app files.
 
 Mood history, favourites, journal and preferences are stored locally in the browser. Export a private backup before clearing browser storage or moving devices. The backup is unencrypted JSON: keep it private. Voice guidance depends on device speech synthesis support. The timer is intended for use with the app open.
 
