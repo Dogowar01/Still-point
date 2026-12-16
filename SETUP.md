@@ -15,3 +15,6 @@ Mood history, favourites, journal and preferences are stored locally in the brow
 
 ## Deployment status
 The app source is committed; GitHub Pages must be enabled in repository settings. Test the installed app, offline mode, reminder import and speech on the target iPhone before relying on them.
+
+## Personalise appearance and section order
+Choose Sage (original), Plum or Light blue in Settings → Colour and appearance. Each palette supports light, dark and system display modes. Tap Arrange on Today, My space or Settings to drag cards by their handles or move them with the arrow buttons. Changes save automatically to the existing local record; Reset order restores that page's defaults. The palette and layouts are also included in private backups. Older backups without layout preferences use the defaults.
