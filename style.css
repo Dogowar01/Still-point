@@ -53,3 +53,56 @@ body.dark::before{opacity:.1}
 .visibility-toggle{font-size:11px;color:var(--accent);padding:0 3px;min-width:44px}
 .layout-row.is-hidden .layout-name{opacity:.55}
 @media(prefers-reduced-motion:reduce){body::before{transition:none}}
+
+/* Bodhi: original vector companion, theme-aware and deliberately quiet. */
+body{--bodhi-robe:#a6b79a;--bodhi-robe-dark:#758d71;--bodhi-robe-light:#d1dac1;--bodhi-line:#665d4f;--bodhi-cushion:#e8d5ad;--bodhi-leaf:#74957b;--bodhi-shadow:#47675320;--bodhi-halo:#dce8d8}
+body[data-palette=plum]{--bodhi-robe:#b68ca8;--bodhi-robe-dark:#946b8c;--bodhi-robe-light:#e0c4d7;--bodhi-leaf:#a188a4;--bodhi-halo:#eedfe9;--bodhi-shadow:#79577320}
+body[data-palette=blue]{--bodhi-robe:#94b9ce;--bodhi-robe-dark:#6892ad;--bodhi-robe-light:#c8e0ed;--bodhi-leaf:#83a4b5;--bodhi-halo:#deedf6;--bodhi-shadow:#46718f20}
+body.dark{--bodhi-line:#55483e;--bodhi-halo:var(--wash);--bodhi-shadow:#0003;--bodhi-cushion:#bfa781}
+.bodhi-card{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 9px;background:var(--paper);overflow:hidden;min-height:115px}
+.bodhi-tap{flex:none;width:118px;min-height:100px;padding:0;line-height:0;touch-action:manipulation;background:transparent}
+.bodhi-card[data-size=small] .bodhi-tap{width:85px;min-height:80px}
+.bodhi-card[data-size=small]{min-height:86px;gap:10px}
+.bodhi-copy{min-width:0;flex:1}
+.bodhi-copy h3{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:3px 0}
+.bodhi-copy p{font-size:14px;line-height:1.4;margin:4px 0 5px;color:var(--ink)}
+.bodhi-hint{font-size:10px;color:var(--soft)}
+.bodhi-art{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.bodhi-halo{fill:var(--bodhi-halo);opacity:.82}
+.bodhi-moon,.bodhi-star{opacity:0}
+body[data-daylight=evening] .bodhi-sun{opacity:0}
+body[data-daylight=evening] .bodhi-moon,body[data-daylight=evening] .bodhi-star{opacity:1}
+.bodhi-figure,.bodhi-upper,.bodhi-head,.bodhi-eyes-open,.bodhi-wave{transform-box:fill-box;transform-origin:center}
+.bodhi-figure{transform-origin:50% 95%;animation:bodhi-breathe 6s ease-in-out infinite}
+body[data-daylight=evening] .bodhi-figure{animation-duration:9s}
+.bodhi-eyes-open{animation:bodhi-blink 7s infinite}
+.bodhi-hands:not(.bodhi-lap),.bodhi-eyes-closed,.bodhi-eyes-happy,.bodhi-grin{display:none}
+[data-pose=heart] .bodhi-lap,[data-pose=wave] .bodhi-lap,[data-pose=bow] .bodhi-lap{display:none}
+[data-pose=heart] .bodhi-heart,[data-pose=wave] .bodhi-wave,[data-pose=bow] .bodhi-prayer{display:block}
+[data-pose=rest] .bodhi-eyes-open,[data-pose=meditate] .bodhi-eyes-open,[data-pose=paused] .bodhi-eyes-open,[data-pose=bow] .bodhi-eyes-open,[data-pose=happy] .bodhi-eyes-open{display:none}
+[data-pose=rest] .bodhi-eyes-closed,[data-pose=meditate] .bodhi-eyes-closed,[data-pose=paused] .bodhi-eyes-closed,[data-pose=bow] .bodhi-eyes-closed{display:block}
+[data-pose=happy] .bodhi-eyes-happy,[data-pose=happy] .bodhi-grin{display:block}
+[data-pose=happy] .bodhi-mouth{display:none}
+[data-pose=bow] .bodhi-upper{transform-origin:50% 95%;animation:bodhi-bow 1.7s ease-in-out 1}
+[data-pose=nod] .bodhi-head{animation:bodhi-nod 1.8s ease-in-out 1}
+[data-pose=think] .bodhi-head{transform:rotate(-8deg)}
+[data-pose=wave] .bodhi-wave{transform-origin:20% 80%;animation:bodhi-wave 1.15s ease-in-out 2}
+[data-pose=heart] .bodhi-head{transform:rotate(4deg)}
+[data-pose=rest] .bodhi-head{transform:translateY(1px)}
+@keyframes bodhi-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
+@keyframes bodhi-blink{0%,44%,48%,86%,90%,100%{transform:scaleY(1)}46%,88%{transform:scaleY(.08)}}
+@keyframes bodhi-bow{0%,100%{transform:rotate(0) translateY(0)}45%,65%{transform:rotate(7deg) translateY(5px)}}
+@keyframes bodhi-nod{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(7deg) translateY(2px)}}
+@keyframes bodhi-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.bodhi-preference{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding:8px 0;font-size:13px}
+.bodhi-preference .chip[role=switch][aria-checked=true]{background:var(--wash);border-color:var(--accent)}
+.bodhi-preference .chip[role=switch]{min-width:58px}
+.breath.with-bodhi{width:158px;height:158px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.breath.with-bodhi #breath-label{font-size:11px;margin-top:-3px;white-space:nowrap}
+.bodhi-meditation{width:115px;flex:none}
+.bodhi-meditation[data-size=small]{width:87px}
+.bodhi-meditation .bodhi-figure{animation:none;transform:scale(calc(1 + var(--bodhi-breath,0)*.015),calc(1 + var(--bodhi-breath,0)*.045))}
+.bodhi-meditation[data-pose=paused] .bodhi-figure{transform:none}
+.bodhi-session-message{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:16px;margin:3px 0 10px}
+@media(max-width:360px){.bodhi-tap{width:100px}.bodhi-card{gap:9px}.bodhi-preference .chips{gap:3px}.bodhi-preference .chip{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){.bodhi-art *{animation:none!important;transition:none!important;transform:none!important}}
