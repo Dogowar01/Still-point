@@ -90,12 +90,65 @@ document.querySelectorAll('[data-bodhi-size]').forEach(b=>b.onclick=()=>{state.b
 
 const portraitImages=[...document.querySelectorAll('.bodhi-photo')];
 
-// A masked copy of the robe moves over the intact, stationary portrait.
+
+/* Full opaque, offscreen-rendered animation frames: no visible canvas and no moving camera. */
 const bodhiReduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const robeImages=[...document.querySelectorAll('.bodhi-robe-image')];
-function clearBodyMotion(){for(const img of robeImages)img.style.removeProperty('transform')}
-function setMeditationRobe(amount){const img=bodhiMed.querySelector('.bodhi-robe-image');if(!img)return;const b=bodhiReduceMotion.matches?0:Math.max(0,Math.min(1,amount));img.style.transform='translateY('+(-2.4*b).toFixed(3)+'%) scale('+(1+.08*b).toFixed(4)+','+(1+.045*b).toFixed(4)+')'}
-if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',()=>{if(bodhiReduceMotion.matches)setMeditationRobe(0)});
+function bodhiWarp(input,w,h,breath,gesture,tilt){
+ const out=new Uint8ClampedArray(input),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function fall(x,y,cx,cy,rx,ry){const d=((x-cx)/rx)**2+((y-cy)/ry)**2;return d>=1?0:(1-d)**1.8}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ const fx=x*220/w,fy=y*220/h;
+ const head=fall(fx,fy,110,42,38,38),neck=fall(fx,fy,110,77,25,26),robe=fall(fx,fy,110,119,49,45),shoulder=fall(fx,fy,110,91,36,25);
+ if(!(head||neck||robe||shoulder))continue;
+ const dx=-(fx-110)*.12*breath*robe + tilt*(fy-52)*.11*head + tilt*1.4*head;
+ const dy=5.8*breath*robe+3.2*breath*shoulder+1.4*breath*neck-gesture*(4.8*head+2.2*neck)+tilt*(fx-110)*.10*head;
+ const sx=clamp(x+dx*w/220,0,w-1),sy=clamp(y+dy*h/220,0,h-1),ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(w-1,ix+1),jy=Math.min(h-1,iy+1),u=sx-ix,v=sy-iy,i=(y*w+x)*4;
+ for(let c=0;c<3;c++)out[i+c]=(input[(iy*w+ix)*4+c]*(1-u)+input[(iy*w+jx)*4+c]*u)*(1-v)+(input[(jy*w+ix)*4+c]*(1-u)+input[(jy*w+jx)*4+c]*u)*v;
+ out[i+3]=255;
+ }
+ return out;
+}
+let animationSource='',animationToken=0,animationCtx=null,animationFaces=null,animationFrames=new Map();
+const frameTargets=[...document.querySelectorAll('.bodhi-render-frame')];
+function clearBodyMotion(){for(const el of frameTargets){el.parentElement.classList.remove('is-rendered');el.removeAttribute('data-frame');el.removeAttribute('src')}}
+function loadBodhiImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src})}
+async function prepareBodhiAnimation(src){
+ if(src===animationSource)return;animationSource=src;const token=++animationToken;animationFaces=null;animationFrames.clear();clearBodyMotion();
+ try{
+ const [base,closed,happy,smile]=await Promise.all([src,'./bodhi-closed.png','./bodhi-happy.png','./bodhi-smile.png'].map(loadBodhiImage));if(token!==animationToken)return;
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=220;const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});if(!ctx)throw Error('No image renderer');
+ const faces={};for(const face of ['open','closed','happy']){ctx.drawImage(base,0,0,220,220);if(face==='closed')ctx.drawImage(closed,85,42);if(face==='happy'){ctx.drawImage(happy,85,42);ctx.drawImage(smile,102,61)}const im=ctx.getImageData(0,0,220,220);faces[face]=new Uint8ClampedArray(im.data)}
+ animationCtx=ctx;animationFaces=faces;
+ }catch{if(token===animationToken){animationFaces=null;animationSource='';clearBodyMotion()}}
+}
+function frameBodhi(face,b,g,t){
+ const k=[face,b,g,t].join('|');if(animationFrames.has(k))return animationFrames.get(k);
+ const bytes=bodhiWarp(animationFaces[face],220,220,b/12,g/8,t/8);
+ const im=animationCtx.createImageData(220,220);im.data.set(bytes);animationCtx.putImageData(im,0,0);
+ const src=animationCtx.canvas.toDataURL('image/png');if(animationFrames.size>=120)animationFrames.delete(animationFrames.keys().next().value);animationFrames.set(k,src);return src
+}
+function drawBodhiFrame(now){
+ if(!animationFaces||document.hidden||!bodhiVisible())return;
+ const med=$('meditation').open,target=med?bodhiMed:bodhiCard;if(!med&&$('today').hidden)return;
+ const el=target.querySelector('.bodhi-render-frame');if(!el)return;
+ const pose=target.dataset.pose||'smile',closed=['rest','bow','meditate','paused'].includes(pose)||(!med&&target.classList.contains('is-blinking')),face=pose==='happy'?'happy':closed?'closed':'open';
+ let b=0,g=0,t=0;
+ if(!bodhiReduceMotion.matches){
+ const cycle=med?Number(bodhiMed.style.getPropertyValue('--bodhi-breath'))||0:(1-Math.cos(now*2*Math.PI/(phase()==='evening'?7300:5600)))/2;
+ b=med&&['paused','happy','bow','rest'].includes(pose)?0:cycle;
+ const age=(Date.now()-Number(target.dataset.gesture||0))/1000;
+ if(!med&&age>=0&&age<3){const pulse=Math.sin(Math.PI*age/3);if(['nod','wave','bow','heart','happy'].includes(pose))g=pulse*(pose==='bow'?-1:pose==='happy'?.75:-.7);if(pose==='think')t=pulse*.9}
+ if(med&&pose==='happy'&&age>=0&&age<2.6)g=-Math.sin(Math.PI*age/2.6);
+ if(!med&&pose==='smile'){const idle=(now%14500)/14500;const slow=idle<.30?Math.sin(Math.PI*idle/.30):0;t=slow*.72;g=Math.sin(now*2*Math.PI/5600)*.19}
+ if(med&&pose==='meditate')g=b*.22;
+ }
+ const vals=[face,Math.round(b*12),Math.round(g*8),Math.round(t*8)],key=vals.join('|');if(el.dataset.frame===key)return;
+ try{const src=frameBodhi(...vals);el.dataset.frame=key;el.src=src}catch{el.parentElement.classList.remove('is-rendered');el.removeAttribute('data-frame')}
+}
+for(const el of frameTargets){el.onload=()=>{if(el.hasAttribute('data-frame'))el.parentElement.classList.add('is-rendered')};el.onerror=()=>{el.parentElement.classList.remove('is-rendered');el.removeAttribute('data-frame')}}
+function setMeditationRobe(){/* Actual breathing value is read from the meditation clock. */}
+if(frameTargets.length)setInterval(()=>drawBodhiFrame(performance.now()),85);
+if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',()=>{clearBodyMotion();drawBodhiFrame(performance.now())});
 
 const bodhiOriginal='./bodhi-real.webp',portraitVariants=new Map([['blue',bodhiOriginal]]);
 let portraitSource=null,portraitReady=false;
@@ -106,18 +159,18 @@ function bodhiTint(palette){
  for(let y=79;y<211;y++)for(let x=0;x<220;x++){const i=(y*220+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];const sat=b-r;if(sat<7||b<g-2||g<r-3)continue;const left=110-(y-70)*.78,right=110+(y-70)*.78;if(x<left-8||x>right+8)continue;const amount=Math.min(.88,(sat-6)/20)*Math.min(1,(y-79)/12);const l=.299*r+.587*g+.114*b;const target=palette==='plum'?[l+18,l-10,l+12]:[l-8,l+7,l-12];for(let c=0;c<3;c++)pixels[i+c]=Math.max(0,Math.min(255,pixels[i+c]+amount*(target[c]-pixels[i+c])));}
  ctx.putImageData(im,0,0);const url=canvas.toDataURL('image/png');portraitVariants.set(palette,url);return url}catch{return bodhiOriginal}
 }
-function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of [...portraitImages,...robeImages])if(img.getAttribute('src')!==src)img.setAttribute('src',src)}
+function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of portraitImages)if(img.getAttribute('src')!==src)img.setAttribute('src',src);prepareBodhiAnimation(src)}
 if(portraitImages.length){portraitSource=new Image();portraitSource.onload=()=>{portraitReady=true;applyBodhiPalette()};portraitSource.src=bodhiOriginal}
 
 
 let blinkTimer=null,blinkRelease=null;
 function bodhiBlink(){if(!bodhiVisible()||document.hidden)return;const pose=bodhiCard.dataset.pose;if(['rest','bow','happy'].includes(pose)||$('today').hidden||$('meditation').open)return;bodhiCard.classList.add('is-blinking');clearTimeout(blinkRelease);blinkRelease=setTimeout(()=>bodhiCard.classList.remove('is-blinking'),340)}
-function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{bodhiBlink();scheduleBodhiBlink()},2200+Math.random()*2200)}
+function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{bodhiBlink();scheduleBodhiBlink()},2400+Math.random()*2300)}
 scheduleBodhiBlink();setTimeout(bodhiBlink,1400);
 
 function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='smile';setMeditationRobe(0);bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
 function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':seconds<1.5?'smile':'meditate';const cycle=seconds%10;const t=cycle<4?cycle/4:1-(cycle-4)/6;const breath=(1-Math.cos(Math.PI*t))/2;bodhiMed.style.setProperty('--bodhi-breath',String(breath));$('breath').style.setProperty('--portrait-breath',String(breath));if(!paused)setMeditationRobe(breath)}
-function completeBodhi(){bodhiCompleted=true;setMeditationRobe(0);bodhiMed.dataset.pose='happy';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('happy',line)}
+function completeBodhi(){bodhiCompleted=true;setMeditationRobe(0);bodhiMed.dataset.pose='happy';bodhiMed.dataset.gesture=String(Date.now());const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('happy',line)}
 function closeBodhi(){clearBodyMotion();bodhiMed.dataset.pose='rest';text('bodhi-session-message','');$('bodhi-session-message').hidden=true}
 
 function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}

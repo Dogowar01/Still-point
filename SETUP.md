@@ -50,3 +50,7 @@ Bodhi uses a larger meditation portrait on both companion size settings, with co
 
 ## v1.6.3 — Bodhi rendering repair
 Removed both animated body canvases. An intact base portrait is always visible, with a feathered CSS-masked copy of the same robe moving locally above it. If masking is unsupported or reduced motion is enabled the robe overlay stays hidden. This avoids the previous per-pixel canvas rendering failure. The garden and camera do not move. The default evening expression now has open eyes with periodic blinks, and the happy and peaceful expressions are temporary before returning to the normal expression. Meditation begins with open eyes, then closes them; completion reopens them with a smile. The large meditation portrait and cherry blossom decoration are unchanged. Version footer: 1.6.3.
+
+
+## v1.7 — More visible Bodhi animation
+Replaced the small masked robe patch with full, opaque image frames generated locally offscreen. Original portrait remains the fallback, with no visible canvas. Soft local deformation animates the head, neck, shoulders and robe without transforming the camera or garden. Facial expressions are composited before deformation so they follow the head. Idle breathing, occasional head tilt, tap/mood responses and meditation timing are retained; reduced motion leaves expression changes but suppresses deformation. No new dependencies or paid services. Version footer: 1.7.

@@ -218,3 +218,9 @@ body.dark .sakura-petal{background:linear-gradient(145deg,#e7c0d1,#b9809d)}
 .bodhi-expression{z-index:2}
 .bodhi-body-motion{display:none!important}
 @media(prefers-reduced-motion:reduce){.bodhi-robe-layer{display:none!important}.bodhi-robe-image{animation:none!important;transition:none!important;transform:none!important}}
+
+/* v1.7 — Registered full-colour character frames; scenery stays fixed. */
+.bodhi-render-frame{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:none;z-index:1;pointer-events:none;animation:none!important;transform:none!important;background:transparent}
+.bodhi-motion.is-rendered .bodhi-render-frame{display:block}
+.bodhi-motion.is-rendered .bodhi-expression{opacity:0!important}
+.bodhi-card .bodhi-motion,.bodhi-meditation .bodhi-motion{animation:none!important;transform:none!important}
