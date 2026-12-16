@@ -54,3 +54,7 @@ Removed both animated body canvases. An intact base portrait is always visible, 
 
 ## v1.7 — More visible Bodhi animation
 Replaced the small masked robe patch with full, opaque image frames generated locally offscreen. Original portrait remains the fallback, with no visible canvas. Soft local deformation animates the head, neck, shoulders and robe without transforming the camera or garden. Facial expressions are composited before deformation so they follow the head. Idle breathing, occasional head tilt, tap/mood responses and meditation timing are retained; reduced motion leaves expression changes but suppresses deformation. No new dependencies or paid services. Version footer: 1.7.
+
+
+## v1.8 — Character cutout and botanical blossoms
+Replaces on-device frame generation with a feathered upper-body SVG rig and a small inpainted background plate. The original portrait remains the fallback; the head, shoulders and upper robe move together while the garden and cushion remain fixed. Meditation drives the rig from the breathing timer. All files are local and reduced-motion settings are respected. A detailed shaded botanical branch and larger, individually shaped drifting petals replace the original flat decoration. Version footer: 1.8.

@@ -224,3 +224,32 @@ body.dark .sakura-petal{background:linear-gradient(145deg,#e7c0d1,#b9809d)}
 .bodhi-motion.is-rendered .bodhi-render-frame{display:block}
 .bodhi-motion.is-rendered .bodhi-expression{opacity:0!important}
 .bodhi-card .bodhi-motion,.bodhi-meditation .bodhi-motion{animation:none!important;transform:none!important}
+
+/* v1.8 — Real upper-body cutout, clean background plate and botanical sakura. */
+.bodhi-rig{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden;pointer-events:none}
+.bodhi-motion.rig-ready .bodhi-rig{display:block}
+.bodhi-motion.rig-ready>.bodhi-expression{opacity:0!important}
+.bodhi-upper-rig{transform-box:view-box;transform-origin:50% 66.36%;will-change:transform}
+.bodhi-card .bodhi-upper-rig{animation:bodhi-rig-idle 6s ease-in-out infinite}
+body[data-daylight=evening] .bodhi-card .bodhi-upper-rig{animation-duration:8s}
+.bodhi-card[data-pose=wave] .bodhi-upper-rig,.bodhi-card[data-pose=nod] .bodhi-upper-rig{animation:bodhi-rig-greet 2.4s ease-in-out 1}
+.bodhi-card[data-pose=bow] .bodhi-upper-rig{animation:bodhi-rig-bow 2.6s ease-in-out 1}
+.bodhi-card[data-pose=think] .bodhi-upper-rig,.bodhi-card[data-pose=heart] .bodhi-upper-rig{animation:bodhi-rig-think 3.2s ease-in-out 1}
+.bodhi-card[data-pose=happy] .bodhi-upper-rig{animation:bodhi-rig-happy 2.5s ease-in-out 1}
+.bodhi-meditation .bodhi-upper-rig{transition:transform .13s linear}
+.bodhi-meditation[data-pose=happy] .bodhi-upper-rig{animation:bodhi-rig-greet 2.4s ease-in-out 1}
+@keyframes bodhi-rig-idle{0%,100%{transform:translate(0,0) rotate(0)}45%{transform:translate(0,-4px) rotate(-1.8deg)}72%{transform:translate(0,-1.5px) rotate(.6deg)}}
+@keyframes bodhi-rig-greet{0%,100%{transform:translate(0,0) rotate(0)}40%,60%{transform:translate(0,2px) rotate(3deg)}}
+@keyframes bodhi-rig-bow{0%,100%{transform:translate(0,0) rotate(0)}45%,65%{transform:translate(0,4px) rotate(3.2deg)}}
+@keyframes bodhi-rig-think{0%,100%{transform:translate(0,0) rotate(0)}45%,65%{transform:translate(0,-2px) rotate(-3deg)}}
+@keyframes bodhi-rig-happy{0%,100%{transform:translate(0,0) rotate(0)}45%,65%{transform:translate(0,-4px) rotate(2deg)}}
+.rig-eyes-closed,.rig-eyes-happy,.rig-mouth{opacity:0}
+.bodhi-card.is-blinking .rig-eyes-closed,[data-pose=rest] .rig-eyes-closed,[data-pose=bow] .rig-eyes-closed,[data-pose=meditate] .rig-eyes-closed,[data-pose=paused] .rig-eyes-closed{opacity:1}
+[data-pose=happy] .rig-eyes-happy,[data-pose=happy] .rig-mouth{opacity:1}
+[data-pose=happy] .rig-eyes-closed{opacity:0}
+.sakura-branch{width:min(285px,66vw);opacity:1;filter:drop-shadow(0 2px 2px #8c4d6020)}
+body.dark .sakura-branch{opacity:.9}
+main{padding-top:max(105px,calc(env(safe-area-inset-top) + 55px))}
+.sakura-petal,body.dark .sakura-petal{height:var(--petal-size);background:transparent url('./sakura-petal.svg') center/contain no-repeat;border:0;box-shadow:none;border-radius:0;animation-name:sakura-visible-fall;filter:drop-shadow(0 1px 1px #a4567345)}
+@keyframes sakura-visible-fall{0%{transform:translate3d(0,-22px,0) rotate(0deg);opacity:0}8%{opacity:.94}27%{transform:translate3d(var(--petal-drift),26vh,0) rotate(75deg) scaleX(1)}50%{transform:translate3d(calc(var(--petal-drift)*-.65),52vh,0) rotate(155deg) scaleX(.72)}76%{transform:translate3d(var(--petal-drift),79vh,0) rotate(247deg) scaleX(1);opacity:.92}100%{transform:translate3d(5px,110vh,0) rotate(335deg) scaleX(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bodhi-upper-rig{animation:none!important;transform:none!important;transition:none!important}.sakura-petal{display:none!important}}
