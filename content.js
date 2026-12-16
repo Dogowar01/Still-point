@@ -1697,5 +1697,157 @@ window.STILL_CONTENT = {
       "Offer a quiet wish for wellbeing to yourself and those you care about.",
       "Return to this moment and notice what is around you."
     ]
+  ],
+  "world": [
+    [
+      "The sphere of choice",
+      "Consider which part of a difficult situation belongs to your own choices. Direct your energy there; give the rest less of your attention.",
+      "Original reflection inspired by Epictetus, Enchiridion 1"
+    ],
+    [
+      "The passing impression",
+      "An immediate impression is not necessarily the whole truth. Give yourself time to consider it before deciding what it means.",
+      "Original Stoic-inspired reflection"
+    ],
+    [
+      "The borrowed moment",
+      "Imagine that this ordinary morning is a gift rather than a possession. What would you notice that you usually overlook?",
+      "Original reflection inspired by Stoic impermanence"
+    ],
+    [
+      "The quiet response",
+      "When someone is impatient, you can choose not to mirror their impatience. Your response is still yours.",
+      "Original Stoic-inspired reflection"
+    ],
+    [
+      "A useful obstacle",
+      "Some interruptions reveal what your original plan had neglected. Before resisting one, consider whether it offers information.",
+      "Original Stoic-inspired reflection"
+    ],
+    [
+      "A modest achievement",
+      "A worthwhile action does not need an audience. Let the quality of your care matter more than the recognition it receives.",
+      "Original Stoic-inspired reflection"
+    ],
+    [
+      "The changing season",
+      "A tree does not insist that autumn resemble spring. Consider whether you can allow your own season of life to be different from the last.",
+      "Original reflection inspired by Japanese seasonal aesthetics"
+    ],
+    [
+      "The space between",
+      "A pause between two sounds can be as meaningful as the sounds themselves. Leave a little unfilled space in your day.",
+      "Original reflection inspired by the Japanese concept of ma"
+    ],
+    [
+      "The repaired vessel",
+      "A visible repair can become part of an object's beauty. Your own history does not need to be erased for your life to be valuable.",
+      "Original reflection inspired by Japanese kintsugi"
+    ],
+    [
+      "The imperfect garden",
+      "An asymmetrical branch and a weathered stone may be the most interesting things in a garden. Beauty need not depend on flawless arrangement.",
+      "Original reflection inspired by Japanese wabi-sabi aesthetics"
+    ],
+    [
+      "The forest walk",
+      "Walk a little more slowly than usual, if you can. Notice the light, textures and ordinary sounds without making the walk a task.",
+      "Original reflection inspired by Japanese forest bathing"
+    ],
+    [
+      "A single flower",
+      "One carefully noticed flower may offer more pleasure than a whole garden passed in haste.",
+      "Original reflection inspired by Japanese contemplative aesthetics"
+    ],
+    [
+      "The ordinary guest",
+      "Make space for another person's story, without preparing your own reply. Listening can be a quiet form of hospitality.",
+      "Original reflection inspired by traditions of hospitality"
+    ],
+    [
+      "A shared table",
+      "A meal can become a moment of connection when we notice the people who grew, prepared and shared it.",
+      "Original reflection on interdependence"
+    ],
+    [
+      "The art of enough",
+      "Ask yourself what would be sufficient for today. The answer may be smaller, and kinder, than your first expectation.",
+      "Original reflection on simplicity"
+    ],
+    [
+      "A little light",
+      "Even a small lamp changes the room around it. A small act of care may have value beyond what you can see.",
+      "Original contemplative reflection"
+    ],
+    [
+      "The long view",
+      "A difficult afternoon is not the whole year. Give your experience a little room around its edges.",
+      "Original Stoic-inspired reflection"
+    ],
+    [
+      "A different path",
+      "A road you did not intend to take may still lead somewhere worth seeing. A change of plans need not mean a failed day.",
+      "Original reflection on adaptability"
+    ],
+    [
+      "The attentive craft",
+      "In making something by hand, the small repeated movements are part of the pleasure. You need not rush past the process to the result.",
+      "Original reflection inspired by craft traditions"
+    ],
+    [
+      "The gentle boundary",
+      "Hospitality does not require an open door at every hour. Care for others and care for your own space can coexist.",
+      "Original reflection on compassion and limits"
+    ],
+    [
+      "A quiet poem",
+      "Morning falls across the floor / a cup grows warm between my hands / the day has not asked for anything yet.",
+      "Original three-line poem"
+    ],
+    [
+      "Evening window",
+      "The last light rests on the sill / a bird returns to its own branch / I leave tomorrow unopened.",
+      "Original three-line poem"
+    ],
+    [
+      "The smallest shore",
+      "A wave withdraws from the sand / leaving room for another / I need not keep every moment.",
+      "Original three-line poem"
+    ],
+    [
+      "In the garden",
+      "One seed does not know the season ahead. It receives what the earth and rain offer, and grows in its own time.",
+      "Original poetic reflection"
+    ],
+    [
+      "The familiar sky",
+      "The same sky is seen from different windows. Perhaps a difference in perspective can coexist with a common world.",
+      "Original contemplative reflection"
+    ],
+    [
+      "A lamp in winter",
+      "A warm room does not end the winter, but it offers shelter. Small comforts are worth accepting even when difficulties remain.",
+      "Original contemplative reflection"
+    ],
+    [
+      "The generous question",
+      "Rather than deciding what someone needs, ask what would help. Curiosity can make kindness more useful.",
+      "Original reflection on compassion"
+    ],
+    [
+      "The open notebook",
+      "Write one honest sentence, even if it is not beautiful. A private journal is a place for attention, not performance.",
+      "Original reflection on self-understanding"
+    ],
+    [
+      "The unclaimed hour",
+      "Leave a little time without a purpose, if your day allows it. Rest need not become another project.",
+      "Original reflection on rest"
+    ],
+    [
+      "The returning tide",
+      "What feels settled today may change tomorrow. What feels difficult may change too. Make room for both possibilities.",
+      "Original contemplative reflection"
+    ]
   ]
 };

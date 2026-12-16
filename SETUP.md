@@ -18,3 +18,7 @@ The app source is committed; GitHub Pages must be enabled in repository settings
 
 ## Personalise appearance and section order
 Choose Sage (original), Plum or Light blue in Settings → Colour and appearance. Each palette supports light, dark and system display modes. Tap Arrange on Today, My space or Settings to drag cards by their handles or move them with the arrow buttons. Changes save automatically to the existing local record; Reset order restores that page's defaults. The palette and layouts are also included in private backups. Older backups without layout preferences use the defaults.
+
+
+## v1.3 refinements
+Morning/evening mode follows local time (evening from 5 pm) or can be selected manually. Evening check-ins, intentions and journal entries are separate from daytime entries. Arrange → Show/Hide controls Today cards; World wisdom is hidden by default and includes 30 original, labelled contemplative reflections. Refresh buttons choose a different item, favouring unseen content. Five-minute and one-minute sessions share optional locally synthesised rain, ocean, forest breeze and bowl sounds (not recordings; bowl tone gradually fades). Silence is default. Audio and timer pause when the app is backgrounded. Browser audio support and behaviour should be tested on iPhone. Local records retain their existing IDs; new preferences default sensibly for existing installs.
