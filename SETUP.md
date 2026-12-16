@@ -46,3 +46,7 @@ The original portrait stays at exactly the same scale and position. The garden, 
 
 ## v1.6.2 — Cherry blossom ambience and larger meditation companion
 Bodhi uses a larger meditation portrait on both companion size settings, with compact sizing on short screens. The local robe deformation is stronger, with 25 eased frames and a 50 ms render interval; the portrait, garden, camera and cushion are fixed. A hand-drawn SVG cherry blossom branch decorates the upper-left corner, and sparse drifting petals decorate the app and meditation dialog without intercepting touches. Reduced motion disables the falling petals and robe movement. Existing stored preferences and records are unchanged. Version footer: 1.6.2.
+
+
+## v1.6.3 — Bodhi rendering repair
+Removed both animated body canvases. An intact base portrait is always visible, with a feathered CSS-masked copy of the same robe moving locally above it. If masking is unsupported or reduced motion is enabled the robe overlay stays hidden. This avoids the previous per-pixel canvas rendering failure. The garden and camera do not move. The default evening expression now has open eyes with periodic blinks, and the happy and peaceful expressions are temporary before returning to the normal expression. Meditation begins with open eyes, then closes them; completion reopens them with a smile. The large meditation portrait and cherry blossom decoration are unchanged. Version footer: 1.6.3.

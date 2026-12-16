@@ -79,7 +79,7 @@ const bodhiFinish=['You made space.','Carry a little of this calm with you.','Th
 function bodhiVisible(){return !hiddenToday().includes('bodhi')}
 function bodhiHasMessages(){return state.bodhiMessages!==false}
 function bodhiSet(pose,message){if(bodhiTimer){clearTimeout(bodhiTimer);bodhiTimer=null}bodhiCard.dataset.pose=pose;bodhiCard.dataset.gesture=String(Date.now());if(['nod','wave','think','heart'].includes(pose)){bodhiCard.classList.add('is-blinking');setTimeout(()=>bodhiCard.classList.remove('is-blinking'),420)}text('bodhi-message',message);$('bodhi-message').hidden=!bodhiHasMessages()}
-function bodhiBase(){const mood=activeMood(),evening=phase()==='evening';if(mood&&bodhiMood[mood]){const [pose,line]=bodhiMood[mood];return [pose==='heart'?'heart':pose==='happy'?'happy':pose==='rest'?'rest':'smile',line]}return [evening?'rest':'smile',evening?'Let the day settle.':'Welcome. Take a little time for yourself.']}
+function bodhiBase(){const mood=activeMood(),evening=phase()==='evening';if(mood&&bodhiMood[mood]){const [pose,line]=bodhiMood[mood];return ['smile',line]}return ['smile',evening?'Let the day settle.':'Welcome. Take a little time for yourself.']}
 function bodhiGesture(pose,message){if(!bodhiVisible())return;bodhiSet(pose,message);bodhiTimer=setTimeout(()=>{const [p,t]=bodhiBase();bodhiSet(p,t)},4500)}
 function syncBodhi(){const visible=bodhiVisible(),messages=bodhiHasMessages(),size=state.bodhiSize==='small'?'small':'medium';bodhiCard.hidden=!visible;bodhiCard.dataset.size=size;bodhiMed.dataset.size=size;bodhiMed.hidden=!visible;$('breath').classList.toggle('with-bodhi',visible);$('bodhi-enabled').setAttribute('aria-checked',String(visible));text('bodhi-enabled',visible?'On':'Off');$('bodhi-messages').setAttribute('aria-checked',String(messages));text('bodhi-messages',messages?'On':'Off');$('bodhi-message').hidden=!messages;$('bodhi-session-message').hidden=!visible||!messages||!$('bodhi-session-message').textContent;document.querySelectorAll('[data-bodhi-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bodhiSize===size)));const signature=[key,phase(),activeMood(),visible].join('|');if(signature!==bodhiSignature){const first=!bodhiSignature;bodhiSignature=signature;const [p,t]=bodhiBase();bodhiSet(p,t);if(first&&visible)bodhiGesture(phase()==='evening'?'bow':'wave',t)}}
 function reactBodhi(m){const r=bodhiMood[m];if(r)bodhiGesture(r[0],r[1])}
@@ -90,38 +90,12 @@ document.querySelectorAll('[data-bodhi-size]').forEach(b=>b.onclick=()=>{state.b
 
 const portraitImages=[...document.querySelectorAll('.bodhi-photo')];
 
-const bodyCanvases=[...document.querySelectorAll('.bodhi-body-motion')];
+// A masked copy of the robe moves over the intact, stationary portrait.
 const bodhiReduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let bodyFrames=[],bodyFrameSource='',bodyFrameRequest=0,bodyFrameLast=-1,bodyLoadToken=0;
-const BODY_W=220,BODY_H=220,BODY_CX=110,BODY_CY=116,BODY_RX=41,BODY_RY=33;
-function clearBodyMotion(){for(const canvas of bodyCanvases){const ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,BODY_W,BODY_H)}bodyFrameLast=-1}
-function buildBodyFrames(src){
- if(!bodyCanvases.length||bodyFrameSource===src)return;
- bodyFrameSource=src;const token=++bodyLoadToken;bodyFrames=[];clearBodyMotion();
- const im=new Image();im.onload=()=>{if(token!==bodyLoadToken)return;
- try{const source=document.createElement('canvas');source.width=BODY_W;source.height=BODY_H;const ctx=source.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,BODY_W,BODY_H);const pixels=ctx.getImageData(0,0,BODY_W,BODY_H).data;
- const frames=[];
- for(let k=0;k<=24;k++){const frame=ctx.createImageData(BODY_W,BODY_H);const out=frame.data;const breath=k/24;
- if(k>0){for(let y=BODY_CY-BODY_RY;y<=BODY_CY+BODY_RY;y++)for(let x=BODY_CX-BODY_RX;x<=BODY_CX+BODY_RX;x++){
- const dx=(x-BODY_CX)/BODY_RX,dy=(y-BODY_CY)/BODY_RY,r2=dx*dx+dy*dy;if(r2>=1)continue;
- const falloff=(1-r2)**1.5, sx=x-dx*4.2*breath*falloff,sy=y+5.2*breath*falloff;
- const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,i=(y*BODY_W+x)*4;
- for(let c=0;c<3;c++){const p00=pixels[(iy*BODY_W+ix)*4+c],p10=pixels[(iy*BODY_W+ix+1)*4+c],p01=pixels[((iy+1)*BODY_W+ix)*4+c],p11=pixels[((iy+1)*BODY_W+ix+1)*4+c];out[i+c]=(p00*(1-fx)+p10*fx)*(1-fy)+(p01*(1-fx)+p11*fx)*fy}
- out[i+3]=Math.round(255*Math.min(1,(1-r2)*5));
- }}frames.push(frame)}bodyFrames=frames;bodyFrameLast=-1;
- }catch{bodyFrames=[];clearBodyMotion()}};
- im.onerror=()=>{if(token===bodyLoadToken){bodyFrames=[];clearBodyMotion();bodyFrameSource=''}};im.src=src;
-}
-function drawBodyMotion(now){
- if(!bodyFrames.length||bodhiReduceMotion.matches||document.hidden||!bodhiVisible()){if(bodyFrameLast!==-1)clearBodyMotion();return}
- const medOpen=$('meditation').open;const target=medOpen?bodhiMed:bodhiCard;const canvas=target.querySelector('.bodhi-body-motion');if(!canvas)return;
- const cycle=medOpen?Number(bodhiMed.style.getPropertyValue('--bodhi-breath'))||0:(1-Math.cos(now*2*Math.PI/(phase()==='evening'?9000:6500)))/2;
- const amount=medOpen&&['paused','bow','rest'].includes(bodhiMed.dataset.pose)?0:cycle;
- const frame=Math.max(0,Math.min(24,Math.round(amount*24)));const marker=(medOpen?100:0)+frame;
- if(marker===bodyFrameLast)return;bodyFrameLast=marker;
- const ctx=canvas.getContext('2d');if(ctx)ctx.putImageData(bodyFrames[frame],0,0);
-}
-if(bodyCanvases.length){setInterval(()=>drawBodyMotion(performance.now()),50);if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',clearBodyMotion)}
+const robeImages=[...document.querySelectorAll('.bodhi-robe-image')];
+function clearBodyMotion(){for(const img of robeImages)img.style.removeProperty('transform')}
+function setMeditationRobe(amount){const img=bodhiMed.querySelector('.bodhi-robe-image');if(!img)return;const b=bodhiReduceMotion.matches?0:Math.max(0,Math.min(1,amount));img.style.transform='translateY('+(-2.4*b).toFixed(3)+'%) scale('+(1+.08*b).toFixed(4)+','+(1+.045*b).toFixed(4)+')'}
+if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',()=>{if(bodhiReduceMotion.matches)setMeditationRobe(0)});
 
 const bodhiOriginal='./bodhi-real.webp',portraitVariants=new Map([['blue',bodhiOriginal]]);
 let portraitSource=null,portraitReady=false;
@@ -132,18 +106,18 @@ function bodhiTint(palette){
  for(let y=79;y<211;y++)for(let x=0;x<220;x++){const i=(y*220+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];const sat=b-r;if(sat<7||b<g-2||g<r-3)continue;const left=110-(y-70)*.78,right=110+(y-70)*.78;if(x<left-8||x>right+8)continue;const amount=Math.min(.88,(sat-6)/20)*Math.min(1,(y-79)/12);const l=.299*r+.587*g+.114*b;const target=palette==='plum'?[l+18,l-10,l+12]:[l-8,l+7,l-12];for(let c=0;c<3;c++)pixels[i+c]=Math.max(0,Math.min(255,pixels[i+c]+amount*(target[c]-pixels[i+c])));}
  ctx.putImageData(im,0,0);const url=canvas.toDataURL('image/png');portraitVariants.set(palette,url);return url}catch{return bodhiOriginal}
 }
-function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of portraitImages)if(img.getAttribute('src')!==src)img.setAttribute('src',src);buildBodyFrames(src)}
+function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of [...portraitImages,...robeImages])if(img.getAttribute('src')!==src)img.setAttribute('src',src)}
 if(portraitImages.length){portraitSource=new Image();portraitSource.onload=()=>{portraitReady=true;applyBodhiPalette()};portraitSource.src=bodhiOriginal}
 
 
 let blinkTimer=null,blinkRelease=null;
-function bodhiBlink(){if(!bodhiVisible()||document.hidden)return;const pose=bodhiCard.dataset.pose;if(['rest','bow','happy'].includes(pose))return;bodhiCard.classList.add('is-blinking');clearTimeout(blinkRelease);blinkRelease=setTimeout(()=>bodhiCard.classList.remove('is-blinking'),260)}
-function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{bodhiBlink();scheduleBodhiBlink()},3600+Math.random()*1800)}
+function bodhiBlink(){if(!bodhiVisible()||document.hidden)return;const pose=bodhiCard.dataset.pose;if(['rest','bow','happy'].includes(pose)||$('today').hidden||$('meditation').open)return;bodhiCard.classList.add('is-blinking');clearTimeout(blinkRelease);blinkRelease=setTimeout(()=>bodhiCard.classList.remove('is-blinking'),340)}
+function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{bodhiBlink();scheduleBodhiBlink()},2200+Math.random()*2200)}
 scheduleBodhiBlink();setTimeout(bodhiBlink,1400);
 
-function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='meditate';bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
-function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const t=cycle<4?cycle/4:1-(cycle-4)/6;const breath=(1-Math.cos(Math.PI*t))/2;bodhiMed.style.setProperty('--bodhi-breath',String(breath));$('breath').style.setProperty('--portrait-breath',String(breath))}
-function completeBodhi(){bodhiCompleted=true;bodhiMed.dataset.pose='bow';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('bow',line)}
+function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='smile';setMeditationRobe(0);bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
+function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':seconds<1.5?'smile':'meditate';const cycle=seconds%10;const t=cycle<4?cycle/4:1-(cycle-4)/6;const breath=(1-Math.cos(Math.PI*t))/2;bodhiMed.style.setProperty('--bodhi-breath',String(breath));$('breath').style.setProperty('--portrait-breath',String(breath));if(!paused)setMeditationRobe(breath)}
+function completeBodhi(){bodhiCompleted=true;setMeditationRobe(0);bodhiMed.dataset.pose='happy';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('happy',line)}
 function closeBodhi(){clearBodyMotion();bodhiMed.dataset.pose='rest';text('bodhi-session-message','');$('bodhi-session-message').hidden=true}
 
 function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}

@@ -203,3 +203,18 @@ body.dark .sakura-petal{background:linear-gradient(145deg,#e7c0d1,#b9809d)}
 #meditation .bodhi-motion,#meditation .bodhi-photo{animation:none!important;transform:none!important}
 @media(max-height:680px){#meditation .breath.with-bodhi{width:min(220px,66vw);margin:9px auto 12px}#meditation{padding-top:24px;padding-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.sakura-petal{display:none!important;animation:none!important}}
+
+/* v1.6.3 — No canvas on the portrait: the intact image always sits underneath. */
+.bodhi-robe-layer{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;background:transparent}
+.bodhi-robe-image{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:50% 53%;background:transparent}
+@supports ((-webkit-mask-image:radial-gradient(black,transparent)) or (mask-image:radial-gradient(black,transparent))){
+ .bodhi-robe-layer{display:block;-webkit-mask-image:radial-gradient(ellipse 19% 16% at 50% 53%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 19% 16% at 50% 53%,#000 45%,transparent 100%);mask-mode:alpha}
+ .bodhi-card .bodhi-robe-image{animation:bodhi-local-breath 5.5s ease-in-out infinite}
+ body[data-daylight=evening] .bodhi-card .bodhi-robe-image{animation-duration:7s}
+ .bodhi-meditation .bodhi-robe-image{animation:none;transition:transform .15s linear}
+}
+@keyframes bodhi-local-breath{0%,100%{transform:none}50%{transform:translateY(-2.4%) scale(1.08,1.045)}}
+.bodhi-card .bodhi-photo,.bodhi-meditation .bodhi-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1!important}
+.bodhi-expression{z-index:2}
+.bodhi-body-motion{display:none!important}
+@media(prefers-reduced-motion:reduce){.bodhi-robe-layer{display:none!important}.bodhi-robe-image{animation:none!important;transition:none!important;transform:none!important}}
