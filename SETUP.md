@@ -34,3 +34,7 @@ The monk is now a larger original chibi anime vector with expressive eyes, shade
 
 ## v1.5 — Realistic Bodhi
 Uses the selected second concept image as a compact local WebP asset, on Today and during meditation. The original light-blue image is the fallback; sage and plum use optional canvas recolouring of blue fabric. Portrait motion, lighting and messages respond to mood, taps, meditation progress and completion. The portrait is not a rigged character: true blinking, facial changes and independent hand gestures from the earlier vector version are replaced by gentle image motion and light effects. Existing local preferences and history remain; Bodhi is shown once on upgrade and can be hidden again. Reduced motion is respected. The version footer reads 1.5.
+
+
+## v1.6 — Facial animation
+Uses small, registered eyelid and smile image layers derived from the original portrait. Blink while idle, close eyes for meditation and rest, smile when happy. The entire registered portrait moves together during gestures and breathing. Facial layers are cached offline; reduced motion remains supported. This is a layered 2D character, not a fully rigged model. Version footer: 1.6.

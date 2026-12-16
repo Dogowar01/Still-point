@@ -78,7 +78,7 @@ const bodhiTaps=[['bow','Take this moment as it is.'],['heart','Make a little ro
 const bodhiFinish=['You made space.','Carry a little of this calm with you.','Thank you for taking time for yourself.','A small pause can be enough.'];
 function bodhiVisible(){return !hiddenToday().includes('bodhi')}
 function bodhiHasMessages(){return state.bodhiMessages!==false}
-function bodhiSet(pose,message){if(bodhiTimer){clearTimeout(bodhiTimer);bodhiTimer=null}bodhiCard.dataset.pose=pose;text('bodhi-message',message);$('bodhi-message').hidden=!bodhiHasMessages()}
+function bodhiSet(pose,message){if(bodhiTimer){clearTimeout(bodhiTimer);bodhiTimer=null}bodhiCard.dataset.pose=pose;bodhiCard.dataset.gesture=String(Date.now());text('bodhi-message',message);$('bodhi-message').hidden=!bodhiHasMessages()}
 function bodhiBase(){const mood=activeMood(),evening=phase()==='evening';if(mood&&bodhiMood[mood]){const [pose,line]=bodhiMood[mood];return [pose==='heart'?'heart':pose==='happy'?'happy':pose==='rest'?'rest':'smile',line]}return [evening?'rest':'smile',evening?'Let the day settle.':'Welcome. Take a little time for yourself.']}
 function bodhiGesture(pose,message){if(!bodhiVisible())return;bodhiSet(pose,message);bodhiTimer=setTimeout(()=>{const [p,t]=bodhiBase();bodhiSet(p,t)},4500)}
 function syncBodhi(){const visible=bodhiVisible(),messages=bodhiHasMessages(),size=state.bodhiSize==='small'?'small':'medium';bodhiCard.hidden=!visible;bodhiCard.dataset.size=size;bodhiMed.dataset.size=size;bodhiMed.hidden=!visible;$('breath').classList.toggle('with-bodhi',visible);$('bodhi-enabled').setAttribute('aria-checked',String(visible));text('bodhi-enabled',visible?'On':'Off');$('bodhi-messages').setAttribute('aria-checked',String(messages));text('bodhi-messages',messages?'On':'Off');$('bodhi-message').hidden=!messages;$('bodhi-session-message').hidden=!visible||!messages||!$('bodhi-session-message').textContent;document.querySelectorAll('[data-bodhi-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bodhiSize===size)));const signature=[key,phase(),activeMood(),visible].join('|');if(signature!==bodhiSignature){const first=!bodhiSignature;bodhiSignature=signature;const [p,t]=bodhiBase();bodhiSet(p,t);if(first&&visible)bodhiGesture(phase()==='evening'?'bow':'wave',t)}}
@@ -101,8 +101,14 @@ function bodhiTint(palette){
 function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of portraitImages)if(img.getAttribute('src')!==src)img.setAttribute('src',src)}
 if(portraitImages.length){portraitSource=new Image();portraitSource.onload=()=>{portraitReady=true;applyBodhiPalette()};portraitSource.src=bodhiOriginal}
 
+
+let blinkTimer=null,blinkRelease=null;
+function bodhiBlink(){if(!bodhiVisible()||document.hidden)return;const pose=bodhiCard.dataset.pose;if(['rest','bow','happy'].includes(pose))return;bodhiCard.classList.add('is-blinking');clearTimeout(blinkRelease);blinkRelease=setTimeout(()=>bodhiCard.classList.remove('is-blinking'),260)}
+function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{bodhiBlink();scheduleBodhiBlink()},3600+Math.random()*1800)}
+scheduleBodhiBlink();setTimeout(bodhiBlink,1400);
+
 function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='meditate';bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
-function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const breath=cycle<4?cycle/4:1-(cycle-4)/6;bodhiMed.style.setProperty('--bodhi-breath',String(Math.max(0,breath)))}
+function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const breath=cycle<4?cycle/4:1-(cycle-4)/6;bodhiMed.style.setProperty('--bodhi-breath',String(Math.max(0,breath)));$('breath').style.setProperty('--portrait-breath',String(Math.max(0,breath)))}
 function completeBodhi(){bodhiCompleted=true;bodhiMed.dataset.pose='bow';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('bow',line)}
 function closeBodhi(){bodhiMed.dataset.pose='rest';text('bodhi-session-message','');$('bodhi-session-message').hidden=true}
 

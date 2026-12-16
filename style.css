@@ -146,3 +146,27 @@ body[data-daylight=evening] .bodhi-portrait::after{content:"";position:absolute;
 @keyframes portrait-happy{0%,100%{transform:scale(1.02)}50%{transform:scale(1.05) translateY(-1px)}}
 @media(max-width:360px){.bodhi-tap{width:121px;min-height:121px}.bodhi-card{min-height:130px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.bodhi-photo{animation:none!important;transform:none!important;transition:none!important}.bodhi-light{transition:none!important}}
+
+/* v1.6: individually composited eyelids and smile; motion applied to the complete registered face. */
+.bodhi-motion{display:block;position:absolute;inset:0;transform-origin:50% 76%;animation:portrait-alive 5s ease-in-out infinite;will-change:transform}
+.bodhi-card .bodhi-photo,.bodhi-meditation .bodhi-photo{animation:none!important;transform:none!important;transition:none!important}
+.bodhi-expression{position:absolute;display:block;max-width:none;opacity:0;pointer-events:none;transition:opacity .07s linear}
+.bodhi-expression.eyes-closed,.bodhi-expression.eyes-happy{left:38.63636%;top:19.09091%;width:22.72727%;height:8.63636%}
+.bodhi-expression.mouth-smile{left:46.36364%;top:27.72727%;width:9.09091%;height:4.54545%}
+.bodhi-card.is-blinking .eyes-closed,[data-pose=rest] .eyes-closed,[data-pose=bow] .eyes-closed,[data-pose=meditate] .eyes-closed,[data-pose=paused] .eyes-closed{opacity:1}
+[data-pose=happy] .eyes-happy,[data-pose=happy] .mouth-smile{opacity:1}
+[data-pose=happy] .eyes-closed{opacity:0}
+.bodhi-card[data-pose=wave] .bodhi-motion,.bodhi-card[data-pose=nod] .bodhi-motion{animation:portrait-greet 1.4s ease-in-out 2}
+.bodhi-card[data-pose=bow] .bodhi-motion,.bodhi-meditation[data-pose=bow] .bodhi-motion{animation:portrait-deepbow 1.9s ease-in-out 1}
+.bodhi-card[data-pose=happy] .bodhi-motion{animation:portrait-cheer 1.6s ease-in-out 2}
+.bodhi-card[data-pose=think] .bodhi-motion{animation:portrait-curious 3s ease-in-out 1}
+.bodhi-card[data-pose=heart] .bodhi-motion{animation:portrait-greet 2s ease-in-out 1}
+.bodhi-card[data-pose=rest] .bodhi-motion{animation:portrait-alive 8s ease-in-out infinite}
+.bodhi-meditation .bodhi-motion{animation:none;transform:scale(calc(1 + .075 * var(--bodhi-breath,0)));transition:transform .15s linear}
+.bodhi-meditation[data-pose=paused] .bodhi-motion{transform:none}
+@keyframes portrait-alive{0%,100%{transform:scale(1.025) translateY(0)}50%{transform:scale(1.07) translateY(-2px)}}
+@keyframes portrait-greet{0%,100%{transform:scale(1.04)}50%{transform:scale(1.1) translateY(4px) rotate(2deg)}}
+@keyframes portrait-deepbow{0%,100%{transform:scale(1.025)}50%{transform:scale(1.13) translateY(7px) rotate(3deg)}}
+@keyframes portrait-cheer{0%,100%{transform:scale(1.04)}50%{transform:scale(1.1) translateY(-4px)}}
+@keyframes portrait-curious{0%,100%{transform:scale(1.04)}50%{transform:scale(1.1) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.bodhi-motion{animation:none!important;transform:none!important;transition:none!important}.bodhi-expression{transition:none}}
