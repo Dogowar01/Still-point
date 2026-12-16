@@ -58,3 +58,7 @@ Replaced the small masked robe patch with full, opaque image frames generated lo
 
 ## v1.8 — Character cutout and botanical blossoms
 Replaces on-device frame generation with a feathered upper-body SVG rig and a small inpainted background plate. The original portrait remains the fallback; the head, shoulders and upper robe move together while the garden and cushion remain fixed. Meditation drives the rig from the breathing timer. All files are local and reduced-motion settings are respected. A detailed shaded botanical branch and larger, individually shaped drifting petals replace the original flat decoration. Version footer: 1.8.
+
+
+## v1.8.1 — Comfortable reading
+Increases story and paragraph text from 14px to 17px, section headings from 17px to 20px, quotations from 23px to 26px, and enlarges labels, buttons, journal, companion messages and meditation guidance. Relative font units, generous line heights and mobile wrapping improve legibility across all palettes. No changes to stored preferences or animations. Version footer: 1.8.1.
