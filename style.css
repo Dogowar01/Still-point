@@ -106,3 +106,13 @@ body[data-daylight=evening] .bodhi-figure{animation-duration:9s}
 .bodhi-session-message{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:16px;margin:3px 0 10px}
 @media(max-width:360px){.bodhi-tap{width:100px}.bodhi-card{gap:9px}.bodhi-preference .chips{gap:3px}.bodhi-preference .chip{padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){.bodhi-art *{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Bodhi 1.4.1: chibi anime proportions, expressive eyes and soft cel shading. */
+.bodhi-card{min-height:148px;padding:10px 14px 10px 7px;gap:12px}
+.bodhi-tap{width:150px;min-height:138px;display:block}
+.bodhi-card[data-size=small] .bodhi-tap{width:100px;min-height:95px}
+.bodhi-card[data-size=small]{min-height:100px}
+.bodhi-meditation{width:124px}.bodhi-meditation[data-size=small]{width:91px}
+.bodhi-card .bodhi-copy h3{font-size:25px}
+.bodhi-card .bodhi-copy p{font-size:14px}
+@media(max-width:360px){.bodhi-tap{width:125px;min-height:117px}.bodhi-card{gap:8px;min-height:125px}.bodhi-card .bodhi-copy h3{font-size:22px}}

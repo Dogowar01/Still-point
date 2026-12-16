@@ -26,3 +26,7 @@ Morning/evening mode follows local time (evening from 5 pm) or can be selected m
 
 ## v1.4 — Bodhi
 Bodhi is an original SVG monk with breathing, blinking, greeting, mood reactions, gestures on tap, evening rest, synchronised meditation breathing and a completion bow. His robe follows the selected palette. Settings → Bodhi companion controls visibility, size and messages; visibility also follows Today → Arrange. Existing custom card orders retain their relative order, with Bodhi inserted at the top. He appears in both meditation lengths when enabled. All animation is local; no network, AI, audio or personal data is sent anywhere. Reduced-motion preferences are respected. Test touch and animation on your iPhone.
+
+
+## v1.4.1 — Bodhi visibility and anime refinement
+The monk is now a larger original chibi anime vector with expressive eyes, shaded robes and a detailed cushion. The release uses versioned script and style URLs, a fresh offline cache and a visible version footer to reduce stale assets. A one-time migration unhides Bodhi; users may turn him off again normally. No journal or history data is removed. If the home-screen app is stale, close it fully and reopen while online, then check the footer for 1.4.1. Do not clear site data without exporting a backup.

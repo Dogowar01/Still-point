@@ -1,8 +1,9 @@
 (()=>{'use strict';
 const C=window.STILL_CONTENT,$=id=>document.getElementById(id),KEY='stillpoint.v1';
-const fresh=()=>({days:{},seen:{},favs:{},theme:'auto',palette:'sage',layouts:{},hiddenCards:['world'],phase:'auto',ambient:'silent',voice:false,bodhiSize:'medium',bodhiMessages:true});
+const fresh=()=>({days:{},seen:{},favs:{},theme:'auto',palette:'sage',layouts:{},hiddenCards:['world'],phase:'auto',ambient:'silent',voice:false,bodhiSize:'medium',bodhiMessages:true,bodhiRevision:2});
 function valid(x){return x&&typeof x==='object'&&['days','seen','favs'].every(k=>x[k]&&typeof x[k]==='object'&&!Array.isArray(x[k]))}
 let state;try{state=JSON.parse(localStorage.getItem(KEY));if(!valid(state))state=fresh()}catch{state=fresh()}
+if(state.bodhiRevision!==2){if(Array.isArray(state.hiddenCards))state.hiddenCards=state.hiddenCards.filter(id=>id!=='bodhi');state.bodhiRevision=2;}
 let storageOK=true;function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false;$('journal-status').textContent='Local storage unavailable. Export a backup before leaving.'}}
 function dayKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const dateText=k=>new Date(k+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -114,5 +115,5 @@ $('voice').onclick=()=>{state.voice=!state.voice;save();voiceUI();if(state.voice
 $('close-med').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{closeBodhi();stopAmbient();clearInterval(interval);interval=null;if('speechSynthesis'in window)speechSynthesis.cancel()});
 function refreshDay(){if(dlg.open||layoutDialog.open)return;applyAtmosphere();if((dayKey()!==key||phase()!==lastPhase)&&document.activeElement!==$('journal')){ensure();render()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(interval&&!paused)$('pause-med').click()}else refreshDay()});$('journal').addEventListener('blur',refreshDay);setInterval(refreshDay,30000);
-ensure();applyTheme();applyLayouts();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ensure();applyTheme();applyLayouts();render();if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});}
 })();
