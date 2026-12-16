@@ -93,7 +93,7 @@ const portraitImages=[...document.querySelectorAll('.bodhi-photo')];
 const bodyCanvases=[...document.querySelectorAll('.bodhi-body-motion')];
 const bodhiReduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let bodyFrames=[],bodyFrameSource='',bodyFrameRequest=0,bodyFrameLast=-1,bodyLoadToken=0;
-const BODY_W=220,BODY_H=220,BODY_CX=110,BODY_CY=112,BODY_RX=32,BODY_RY=25;
+const BODY_W=220,BODY_H=220,BODY_CX=110,BODY_CY=116,BODY_RX=41,BODY_RY=33;
 function clearBodyMotion(){for(const canvas of bodyCanvases){const ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,BODY_W,BODY_H)}bodyFrameLast=-1}
 function buildBodyFrames(src){
  if(!bodyCanvases.length||bodyFrameSource===src)return;
@@ -101,10 +101,10 @@ function buildBodyFrames(src){
  const im=new Image();im.onload=()=>{if(token!==bodyLoadToken)return;
  try{const source=document.createElement('canvas');source.width=BODY_W;source.height=BODY_H;const ctx=source.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,BODY_W,BODY_H);const pixels=ctx.getImageData(0,0,BODY_W,BODY_H).data;
  const frames=[];
- for(let k=0;k<=12;k++){const frame=ctx.createImageData(BODY_W,BODY_H);const out=frame.data;const breath=k/12;
+ for(let k=0;k<=24;k++){const frame=ctx.createImageData(BODY_W,BODY_H);const out=frame.data;const breath=k/24;
  if(k>0){for(let y=BODY_CY-BODY_RY;y<=BODY_CY+BODY_RY;y++)for(let x=BODY_CX-BODY_RX;x<=BODY_CX+BODY_RX;x++){
  const dx=(x-BODY_CX)/BODY_RX,dy=(y-BODY_CY)/BODY_RY,r2=dx*dx+dy*dy;if(r2>=1)continue;
- const falloff=(1-r2)**2, sx=x-dx*1.65*breath*falloff,sy=y+1.9*breath*falloff;
+ const falloff=(1-r2)**1.5, sx=x-dx*4.2*breath*falloff,sy=y+5.2*breath*falloff;
  const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,i=(y*BODY_W+x)*4;
  for(let c=0;c<3;c++){const p00=pixels[(iy*BODY_W+ix)*4+c],p10=pixels[(iy*BODY_W+ix+1)*4+c],p01=pixels[((iy+1)*BODY_W+ix)*4+c],p11=pixels[((iy+1)*BODY_W+ix+1)*4+c];out[i+c]=(p00*(1-fx)+p10*fx)*(1-fy)+(p01*(1-fx)+p11*fx)*fy}
  out[i+3]=Math.round(255*Math.min(1,(1-r2)*5));
@@ -117,11 +117,11 @@ function drawBodyMotion(now){
  const medOpen=$('meditation').open;const target=medOpen?bodhiMed:bodhiCard;const canvas=target.querySelector('.bodhi-body-motion');if(!canvas)return;
  const cycle=medOpen?Number(bodhiMed.style.getPropertyValue('--bodhi-breath'))||0:(1-Math.cos(now*2*Math.PI/(phase()==='evening'?9000:6500)))/2;
  const amount=medOpen&&['paused','bow','rest'].includes(bodhiMed.dataset.pose)?0:cycle;
- const frame=Math.max(0,Math.min(12,Math.round(amount*12)));const marker=(medOpen?100:0)+frame;
+ const frame=Math.max(0,Math.min(24,Math.round(amount*24)));const marker=(medOpen?100:0)+frame;
  if(marker===bodyFrameLast)return;bodyFrameLast=marker;
  const ctx=canvas.getContext('2d');if(ctx)ctx.putImageData(bodyFrames[frame],0,0);
 }
-if(bodyCanvases.length){setInterval(()=>drawBodyMotion(performance.now()),85);if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',clearBodyMotion)}
+if(bodyCanvases.length){setInterval(()=>drawBodyMotion(performance.now()),50);if(bodhiReduceMotion.addEventListener)bodhiReduceMotion.addEventListener('change',clearBodyMotion)}
 
 const bodhiOriginal='./bodhi-real.webp',portraitVariants=new Map([['blue',bodhiOriginal]]);
 let portraitSource=null,portraitReady=false;
@@ -142,7 +142,7 @@ function scheduleBodhiBlink(){clearTimeout(blinkTimer);blinkTimer=setTimeout(()=
 scheduleBodhiBlink();setTimeout(bodhiBlink,1400);
 
 function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='meditate';bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
-function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const breath=cycle<4?cycle/4:1-(cycle-4)/6;bodhiMed.style.setProperty('--bodhi-breath',String(Math.max(0,breath)));$('breath').style.setProperty('--portrait-breath',String(Math.max(0,breath)))}
+function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const t=cycle<4?cycle/4:1-(cycle-4)/6;const breath=(1-Math.cos(Math.PI*t))/2;bodhiMed.style.setProperty('--bodhi-breath',String(breath));$('breath').style.setProperty('--portrait-breath',String(breath))}
 function completeBodhi(){bodhiCompleted=true;bodhiMed.dataset.pose='bow';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('bow',line)}
 function closeBodhi(){clearBodyMotion();bodhiMed.dataset.pose='rest';text('bodhi-session-message','');$('bodhi-session-message').hidden=true}
 

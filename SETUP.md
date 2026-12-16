@@ -42,3 +42,7 @@ Uses small, registered eyelid and smile image layers derived from the original p
 
 ## v1.6.1 — Fixed camera
 The original portrait stays at exactly the same scale and position. The garden, cushion and portrait lighting no longer move or pulse. A canvas overlay gently deforms only a small feathered area inside the monk's robe; the eyelid and smile layers continue to work independently. Greeting and completion use expression changes rather than whole-image nods or bows. The monk is not a fully articulated model. Body movement respects reduced motion, and the underlying image remains visible if canvas is unsupported. Version footer: 1.6.1.
+
+
+## v1.6.2 — Cherry blossom ambience and larger meditation companion
+Bodhi uses a larger meditation portrait on both companion size settings, with compact sizing on short screens. The local robe deformation is stronger, with 25 eased frames and a 50 ms render interval; the portrait, garden, camera and cushion are fixed. A hand-drawn SVG cherry blossom branch decorates the upper-left corner, and sparse drifting petals decorate the app and meditation dialog without intercepting touches. Reduced motion disables the falling petals and robe movement. Existing stored preferences and records are unchanged. Version footer: 1.6.2.

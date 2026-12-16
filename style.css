@@ -178,3 +178,28 @@ body[data-daylight=evening] .bodhi-portrait::after{content:"";position:absolute;
 .breath.with-bodhi{animation:none!important;transform:none!important;box-shadow:0 0 0 8px var(--wash)}
 .bodhi-expression{z-index:2}
 @media(prefers-reduced-motion:reduce){.bodhi-body-motion{display:none}}
+
+/* v1.6.2 — Stillpoint's cherry blossom season. */
+.sakura-decoration,.sakura-fall{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.sakura-decoration{z-index:0}
+.sakura-branch{position:absolute;top:0;left:0;width:min(205px,49vw);height:auto;opacity:.8}
+main{position:relative;z-index:1;padding-top:max(76px,calc(env(safe-area-inset-top) + 29px))}
+.sakura-fall{z-index:3}
+.sakura-petal{position:absolute;display:block;top:-24px;left:var(--petal-x);width:var(--petal-size);height:calc(var(--petal-size)*.84);background:linear-gradient(145deg,#fbe2ec 8%,#e9b0c8 78%);border:1px solid #d79db548;border-radius:75% 28% 70% 32%;box-shadow:0 .5px 1px #a85e7520;opacity:0;animation:sakura-fall var(--petal-time) linear var(--petal-delay) infinite;pointer-events:none}
+@keyframes sakura-fall{0%{transform:translate3d(0,-18px,0) rotate(0deg) scaleX(.8);opacity:0}9%{opacity:.63}27%{transform:translate3d(var(--petal-drift),26vh,0) rotate(75deg) scaleX(1)}50%{transform:translate3d(calc(var(--petal-drift)*-.45),52vh,0) rotate(155deg) scaleX(.55)}76%{transform:translate3d(var(--petal-drift),79vh,0) rotate(247deg) scaleX(1);opacity:.57}100%{transform:translate3d(5px,110vh,0) rotate(335deg) scaleX(.65);opacity:0}}
+body.dark .sakura-branch{opacity:.62}
+body.dark .sakura-petal{background:linear-gradient(145deg,#e7c0d1,#b9809d)}
+.sakura-dialog-fall{position:fixed;z-index:2}
+#meditation> :not(.sakura-dialog-fall){position:relative;z-index:3}
+#meditation>#close-med{position:absolute;z-index:4}
+/* A larger, fixed portrait; the original backdrop never pans or zooms. */
+#meditation .breath.with-bodhi{width:min(270px,72vw);height:auto;aspect-ratio:auto;min-height:0;margin:14px auto 16px;padding:8px 8px 10px;border-radius:24px;box-shadow:0 0 0 4px var(--wash);gap:6px}
+#meditation .bodhi-meditation{width:100%;max-width:250px}
+#meditation .bodhi-meditation[data-size=small]{width:100%;max-width:250px}
+#meditation .bodhi-portrait{border-radius:17px}
+#meditation .breath.with-bodhi #breath-label{font-size:12px;margin:0}
+#meditation #timer{font-size:37px;line-height:1.15}
+#meditation #guide{min-height:36px}
+#meditation .bodhi-motion,#meditation .bodhi-photo{animation:none!important;transform:none!important}
+@media(max-height:680px){#meditation .breath.with-bodhi{width:min(220px,66vw);margin:9px auto 12px}#meditation{padding-top:24px;padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.sakura-petal{display:none!important;animation:none!important}}
