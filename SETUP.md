@@ -62,3 +62,7 @@ Replaces on-device frame generation with a feathered upper-body SVG rig and a sm
 
 ## v1.8.1 — Comfortable reading
 Increases story and paragraph text from 14px to 17px, section headings from 17px to 20px, quotations from 23px to 26px, and enlarges labels, buttons, journal, companion messages and meditation guidance. Relative font units, generous line heights and mobile wrapping improve legibility across all palettes. No changes to stored preferences or animations. Version footer: 1.8.1.
+
+
+## v1.8.2 — Companion compatibility repair
+Bodhi uses normal HTML images, a fixed background plate and a separately animated CSS-clipped character layer, rather than nested SVG transforms. The original image and facial layers remain visible if any movement asset fails. The companion reports when device Reduce Motion disables body animation, and retries loading on returning online. Portrait geometry is isolated from typography. Larger fonts and other preferences are preserved. Version footer: 1.8.2.

@@ -302,3 +302,29 @@ input[type=file],#ambient{font-size:1rem}
  .layout-name{font-size:.875rem}
  .section-intro{gap:8px}
 }
+
+/* v1.8.2: isolate character motion from typography and SVG rendering. */
+.bodhi-tap{flex:0 0 auto;line-height:0;max-width:46%}
+.bodhi-portrait{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.bodhi-portrait::before{content:"";display:block;padding-top:100%}
+.bodhi-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bodhi-html-rig{position:absolute;inset:0;display:none;pointer-events:none;z-index:1;line-height:0}
+.bodhi-motion.html-rig-ready .bodhi-html-rig{display:block}
+.bodhi-motion.html-rig-ready>.bodhi-expression{opacity:0!important}
+.bodhi-fixed-plate{position:absolute;left:19.545455%;top:0;width:62.727273%;height:65.909091%;max-width:none;object-fit:fill}
+.bodhi-upper-html,.bodhi-cutout{position:absolute;inset:0;display:block}
+.bodhi-upper-html{transform-origin:50% 66.36%;will-change:transform}
+.bodhi-cutout{clip-path:polygon(47.273% 4.091%,54.091% 4.091%,57.727% 5.455%,60.909% 8.182%,62.727% 11.364%,63.182% 19.545%,64.545% 20.909%,65.000% 24.091%,63.636% 27.273%,60.909% 29.545%,57.727% 31.818%,56.818% 33.636%,59.545% 35.455%,63.636% 38.182%,67.727% 41.818%,70.455% 46.364%,73.182% 51.818%,75.909% 58.182%,78.182% 65.000%,79.091% 68.636%,70.455% 70.000%,58.182% 68.636%,48.636% 69.545%,36.364% 69.091%,22.273% 69.545%,22.727% 64.545%,25.909% 59.091%,28.636% 52.273%,30.909% 46.818%,33.182% 43.182%,37.273% 39.545%,42.727% 35.909%,45.455% 33.182%,42.273% 31.364%,39.545% 29.545%,36.818% 27.273%,36.364% 24.545%,36.818% 21.818%,35.909% 18.636%,35.909% 13.636%,37.273% 9.545%,40.455% 6.818%,43.636% 5.000%);-webkit-clip-path:polygon(47.273% 4.091%,54.091% 4.091%,57.727% 5.455%,60.909% 8.182%,62.727% 11.364%,63.182% 19.545%,64.545% 20.909%,65.000% 24.091%,63.636% 27.273%,60.909% 29.545%,57.727% 31.818%,56.818% 33.636%,59.545% 35.455%,63.636% 38.182%,67.727% 41.818%,70.455% 46.364%,73.182% 51.818%,75.909% 58.182%,78.182% 65.000%,79.091% 68.636%,70.455% 70.000%,58.182% 68.636%,48.636% 69.545%,36.364% 69.091%,22.273% 69.545%,22.727% 64.545%,25.909% 59.091%,28.636% 52.273%,30.909% 46.818%,33.182% 43.182%,37.273% 39.545%,42.727% 35.909%,45.455% 33.182%,42.273% 31.364%,39.545% 29.545%,36.818% 27.273%,36.364% 24.545%,36.818% 21.818%,35.909% 18.636%,35.909% 13.636%,37.273% 9.545%,40.455% 6.818%,43.636% 5.000%);mask-image:linear-gradient(to bottom,#000 60%,transparent 70%);-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 70%);mask-mode:alpha}
+.bodhi-rig-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.bodhi-card .bodhi-upper-html{animation:bodhi-html-idle 6s ease-in-out infinite}
+body[data-daylight=evening] .bodhi-card .bodhi-upper-html{animation-duration:8s}
+.bodhi-card[data-pose=wave] .bodhi-upper-html,.bodhi-card[data-pose=nod] .bodhi-upper-html,.bodhi-card[data-pose=bow] .bodhi-upper-html{animation:bodhi-html-nod 2.4s ease-in-out 1}
+.bodhi-card[data-pose=think] .bodhi-upper-html,.bodhi-card[data-pose=heart] .bodhi-upper-html{animation:bodhi-html-tilt 3s ease-in-out 1}
+.bodhi-card[data-pose=happy] .bodhi-upper-html,.bodhi-meditation[data-pose=happy] .bodhi-upper-html{animation:bodhi-html-smile 2.4s ease-in-out 1}
+.bodhi-meditation .bodhi-upper-html{transition:transform .13s linear}
+@keyframes bodhi-html-idle{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-1.9%) rotate(-1.8deg)}72%{transform:translateY(-.7%) rotate(.6deg)}}
+@keyframes bodhi-html-nod{0%,100%{transform:none}45%,65%{transform:translateY(1.6%) rotate(3deg)}}
+@keyframes bodhi-html-tilt{0%,100%{transform:none}45%,65%{transform:translateY(-1%) rotate(-3deg)}}
+@keyframes bodhi-html-smile{0%,100%{transform:none}45%,65%{transform:translateY(-1.8%) rotate(2deg)}}
+.bodhi-motion-note{display:block;font-size:.8125rem;line-height:1.4;margin-top:5px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.bodhi-upper-html{animation:none!important;transform:none!important;transition:none!important}}
