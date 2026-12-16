@@ -170,3 +170,11 @@ body[data-daylight=evening] .bodhi-portrait::after{content:"";position:absolute;
 @keyframes portrait-cheer{0%,100%{transform:scale(1.04)}50%{transform:scale(1.1) translateY(-4px)}}
 @keyframes portrait-curious{0%,100%{transform:scale(1.04)}50%{transform:scale(1.1) rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){.bodhi-motion{animation:none!important;transform:none!important;transition:none!important}.bodhi-expression{transition:none}}
+
+/* v1.6.1: fixed camera and scenery; only the monk's face and robe animate. */
+.bodhi-portrait,.bodhi-card .bodhi-motion,.bodhi-meditation .bodhi-motion,.bodhi-card .bodhi-photo,.bodhi-meditation .bodhi-photo{animation:none!important;transform:none!important;transition:none!important;will-change:auto}
+.bodhi-portrait::after,.bodhi-light{display:none!important}
+.bodhi-body-motion{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.breath.with-bodhi{animation:none!important;transform:none!important;box-shadow:0 0 0 8px var(--wash)}
+.bodhi-expression{z-index:2}
+@media(prefers-reduced-motion:reduce){.bodhi-body-motion{display:none}}

@@ -38,3 +38,7 @@ Uses the selected second concept image as a compact local WebP asset, on Today a
 
 ## v1.6 — Facial animation
 Uses small, registered eyelid and smile image layers derived from the original portrait. Blink while idle, close eyes for meditation and rest, smile when happy. The entire registered portrait moves together during gestures and breathing. Facial layers are cached offline; reduced motion remains supported. This is a layered 2D character, not a fully rigged model. Version footer: 1.6.
+
+
+## v1.6.1 — Fixed camera
+The original portrait stays at exactly the same scale and position. The garden, cushion and portrait lighting no longer move or pulse. A canvas overlay gently deforms only a small feathered area inside the monk's robe; the eyelid and smile layers continue to work independently. Greeting and completion use expression changes rather than whole-image nods or bows. The monk is not a fully articulated model. Body movement respects reduced motion, and the underlying image remains visible if canvas is unsupported. Version footer: 1.6.1.
