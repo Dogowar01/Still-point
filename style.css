@@ -116,3 +116,33 @@ body[data-daylight=evening] .bodhi-figure{animation-duration:9s}
 .bodhi-card .bodhi-copy h3{font-size:25px}
 .bodhi-card .bodhi-copy p{font-size:14px}
 @media(max-width:360px){.bodhi-tap{width:125px;min-height:117px}.bodhi-card{gap:8px;min-height:125px}.bodhi-card .bodhi-copy h3{font-size:22px}}
+
+/* Bodhi 1.5: the selected realistic anime portrait, with gentle responsive motion. */
+.bodhi-card{min-height:158px;padding:10px;gap:13px}
+.bodhi-tap{width:150px;min-height:150px;border-radius:18px;overflow:hidden;isolation:isolate}
+.bodhi-portrait{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:17px;background:var(--wash);isolation:isolate}
+.bodhi-photo{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 78%;animation:portrait-idle 7s ease-in-out infinite;will-change:transform}
+.bodhi-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 36%,transparent 25%,#f4dc9c45 100%);transition:opacity .7s ease}
+.bodhi-card[data-pose=wave] .bodhi-photo,.bodhi-card[data-pose=nod] .bodhi-photo{animation:portrait-nod 1.7s ease-in-out 2}
+.bodhi-card[data-pose=bow] .bodhi-photo,.bodhi-meditation[data-pose=bow] .bodhi-photo{animation:portrait-bow 2s ease-in-out 1}
+.bodhi-card[data-pose=think] .bodhi-photo{animation:portrait-think 4s ease-in-out 1}
+.bodhi-card[data-pose=heart] .bodhi-light,.bodhi-card[data-pose=happy] .bodhi-light,.bodhi-meditation[data-pose=bow] .bodhi-light{opacity:1}
+.bodhi-card[data-pose=happy] .bodhi-photo{animation:portrait-happy 1.9s ease-in-out 2}
+.bodhi-card[data-pose=rest] .bodhi-photo,body[data-daylight=evening] .bodhi-card .bodhi-photo{animation-duration:10s}
+body[data-daylight=evening] .bodhi-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#2b35502b,transparent 75%);mix-blend-mode:multiply}
+.bodhi-card[data-size=small] .bodhi-tap{width:100px;min-height:100px}
+.bodhi-card[data-size=small]{min-height:110px}
+.breath.with-bodhi{width:170px;height:170px;animation:none;box-shadow:0 0 0 calc(6px + 5px * var(--portrait-breath,0)) var(--wash)}
+.bodhi-meditation{width:132px}
+.bodhi-meditation[data-size=small]{width:100px}
+.bodhi-meditation .bodhi-portrait{border-radius:50%}
+.bodhi-meditation .bodhi-photo{animation:none;transform:scale(calc(1 + .035 * var(--bodhi-breath,0)));transition:transform .15s linear}
+.bodhi-meditation[data-pose=paused] .bodhi-photo{animation:none;transform:none}
+.breath.with-bodhi #breath-label{margin-top:3px}
+@keyframes portrait-idle{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes portrait-nod{0%,100%{transform:scale(1.035) translateY(0)}50%{transform:scale(1.055) translateY(2px)}}
+@keyframes portrait-bow{0%,100%{transform:scale(1.025)}50%{transform:scale(1.07) translateY(3px) rotate(1.5deg)}}
+@keyframes portrait-think{0%,100%{transform:scale(1.025)}50%{transform:scale(1.055) rotate(-1.8deg)}}
+@keyframes portrait-happy{0%,100%{transform:scale(1.02)}50%{transform:scale(1.05) translateY(-1px)}}
+@media(max-width:360px){.bodhi-tap{width:121px;min-height:121px}.bodhi-card{min-height:130px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.bodhi-photo{animation:none!important;transform:none!important;transition:none!important}.bodhi-light{transition:none!important}}

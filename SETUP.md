@@ -30,3 +30,7 @@ Bodhi is an original SVG monk with breathing, blinking, greeting, mood reactions
 
 ## v1.4.1 — Bodhi visibility and anime refinement
 The monk is now a larger original chibi anime vector with expressive eyes, shaded robes and a detailed cushion. The release uses versioned script and style URLs, a fresh offline cache and a visible version footer to reduce stale assets. A one-time migration unhides Bodhi; users may turn him off again normally. No journal or history data is removed. If the home-screen app is stale, close it fully and reopen while online, then check the footer for 1.4.1. Do not clear site data without exporting a backup.
+
+
+## v1.5 — Realistic Bodhi
+Uses the selected second concept image as a compact local WebP asset, on Today and during meditation. The original light-blue image is the fallback; sage and plum use optional canvas recolouring of blue fabric. Portrait motion, lighting and messages respond to mood, taps, meditation progress and completion. The portrait is not a rigged character: true blinking, facial changes and independent hand gestures from the earlier vector version are replaced by gentle image motion and light effects. Existing local preferences and history remain; Bodhi is shown once on upgrade and can be hidden again. Reduced motion is respected. The version footer reads 1.5.

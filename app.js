@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const C=window.STILL_CONTENT,$=id=>document.getElementById(id),KEY='stillpoint.v1';
-const fresh=()=>({days:{},seen:{},favs:{},theme:'auto',palette:'sage',layouts:{},hiddenCards:['world'],phase:'auto',ambient:'silent',voice:false,bodhiSize:'medium',bodhiMessages:true,bodhiRevision:2});
+const fresh=()=>({days:{},seen:{},favs:{},theme:'auto',palette:'sage',layouts:{},hiddenCards:['world'],phase:'auto',ambient:'silent',voice:false,bodhiSize:'medium',bodhiMessages:true,bodhiRevision:3});
 function valid(x){return x&&typeof x==='object'&&['days','seen','favs'].every(k=>x[k]&&typeof x[k]==='object'&&!Array.isArray(x[k]))}
 let state;try{state=JSON.parse(localStorage.getItem(KEY));if(!valid(state))state=fresh()}catch{state=fresh()}
-if(state.bodhiRevision!==2){if(Array.isArray(state.hiddenCards))state.hiddenCards=state.hiddenCards.filter(id=>id!=='bodhi');state.bodhiRevision=2;}
+if(state.bodhiRevision!==3){if(Array.isArray(state.hiddenCards))state.hiddenCards=state.hiddenCards.filter(id=>id!=='bodhi');state.bodhiRevision=3;}
 let storageOK=true;function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false;$('journal-status').textContent='Local storage unavailable. Export a backup before leaving.'}}
 function dayKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const dateText=k=>new Date(k+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-phase]').forEach(b=>b.onclick=()=>{state.phase=
 for(const kind of ['affirm','story','proverb','world'])$('refresh-'+kind).onclick=()=>{if(kind==='affirm'){const m=activeMood()||'Okay';day.affByMood[m]=selectAff(m,day.affirm);day.affirm=day.affByMood[m]}else if(pools[kind]?.length){day[kind]=pick(pools[kind],day[kind])}save();render()};
 function applyAtmosphere(){const hour=new Date().getHours();document.body.dataset.daylight=state.phase==='evening'?'evening':state.phase==='morning'?'morning':hour<11?'morning':hour<17?'afternoon':'evening'}
 const PALETTES=['sage','plum','blue'],MODES=['auto','light','dark'],systemDark=matchMedia('(prefers-color-scheme:dark)');
-function applyTheme(){const palette=PALETTES.includes(state.palette)?state.palette:'sage',mode=MODES.includes(state.theme)?state.theme:'auto';document.body.dataset.palette=palette;document.body.classList.toggle('dark',mode==='dark'||(mode==='auto'&&systemDark.matches));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim();document.querySelectorAll('[data-palette].palette-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===palette)));document.querySelectorAll('[data-display]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.display===mode)));$('theme').setAttribute('aria-label',document.body.classList.contains('dark')?'Switch to light mode':'Switch to dark mode')}
+function applyTheme(){const palette=PALETTES.includes(state.palette)?state.palette:'sage',mode=MODES.includes(state.theme)?state.theme:'auto';document.body.dataset.palette=palette;document.body.classList.toggle('dark',mode==='dark'||(mode==='auto'&&systemDark.matches));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim();document.querySelectorAll('[data-palette].palette-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===palette)));document.querySelectorAll('[data-display]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.display===mode)));$('theme').setAttribute('aria-label',document.body.classList.contains('dark')?'Switch to light mode':'Switch to dark mode');applyBodhiPalette()}
 $('theme').onclick=()=>{state.theme=document.body.classList.contains('dark')?'light':'dark';save();applyTheme()};
 document.querySelectorAll('.palette-choice').forEach(b=>b.onclick=()=>{state.palette=b.dataset.palette;save();applyTheme()});
 document.querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>{state.theme=b.dataset.display;save();applyTheme()});
@@ -87,6 +87,20 @@ $('bodhi-tap').onclick=()=>{const [p,t]=bodhiTaps[bodhiTapIndex++%bodhiTaps.leng
 $('bodhi-enabled').onclick=()=>{const set=new Set(hiddenToday());if(set.has('bodhi'))set.delete('bodhi');else set.add('bodhi');state.hiddenCards=[...set];if(CARD_SECTIONS.today.every(([id])=>set.has(id))){set.delete('checkin');state.hiddenCards=[...set]}save();applyLayout('today');syncBodhi()};
 $('bodhi-messages').onclick=()=>{state.bodhiMessages=!bodhiHasMessages();save();syncBodhi()};
 document.querySelectorAll('[data-bodhi-size]').forEach(b=>b.onclick=()=>{state.bodhiSize=b.dataset.bodhiSize;save();syncBodhi()});
+
+const portraitImages=[...document.querySelectorAll('.bodhi-photo')];
+const bodhiOriginal='./bodhi-real.webp',portraitVariants=new Map([['blue',bodhiOriginal]]);
+let portraitSource=null,portraitReady=false;
+function bodhiTint(palette){
+ if(portraitVariants.has(palette))return portraitVariants.get(palette);
+ if(!portraitReady)return bodhiOriginal;
+ try{const canvas=document.createElement('canvas');canvas.width=220;canvas.height=220;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return bodhiOriginal;ctx.drawImage(portraitSource,0,0,220,220);const im=ctx.getImageData(0,0,220,220),pixels=im.data;
+ for(let y=79;y<211;y++)for(let x=0;x<220;x++){const i=(y*220+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];const sat=b-r;if(sat<7||b<g-2||g<r-3)continue;const left=110-(y-70)*.78,right=110+(y-70)*.78;if(x<left-8||x>right+8)continue;const amount=Math.min(.88,(sat-6)/20)*Math.min(1,(y-79)/12);const l=.299*r+.587*g+.114*b;const target=palette==='plum'?[l+18,l-10,l+12]:[l-8,l+7,l-12];for(let c=0;c<3;c++)pixels[i+c]=Math.max(0,Math.min(255,pixels[i+c]+amount*(target[c]-pixels[i+c])));}
+ ctx.putImageData(im,0,0);const url=canvas.toDataURL('image/png');portraitVariants.set(palette,url);return url}catch{return bodhiOriginal}
+}
+function applyBodhiPalette(){const p=state.palette==='plum'?'plum':state.palette==='blue'?'blue':'sage';const src=bodhiTint(p);for(const img of portraitImages)if(img.getAttribute('src')!==src)img.setAttribute('src',src)}
+if(portraitImages.length){portraitSource=new Image();portraitSource.onload=()=>{portraitReady=true;applyBodhiPalette()};portraitSource.src=bodhiOriginal}
+
 function startBodhi(){bodhiCompleted=false;bodhiMed.dataset.pose='meditate';bodhiMed.style.setProperty('--bodhi-breath','0');text('bodhi-session-message','');syncBodhi()}
 function tickBodhi(seconds){if(bodhiCompleted)return;bodhiMed.dataset.pose=paused?'paused':'meditate';const cycle=seconds%10;const breath=cycle<4?cycle/4:1-(cycle-4)/6;bodhiMed.style.setProperty('--bodhi-breath',String(Math.max(0,breath)))}
 function completeBodhi(){bodhiCompleted=true;bodhiMed.dataset.pose='bow';const line=bodhiFinish[(Math.floor(Date.now()/86400000)+duration)%bodhiFinish.length];text('bodhi-session-message',line);$('bodhi-session-message').hidden=!bodhiVisible()||!bodhiHasMessages();if(bodhiVisible())bodhiGesture('bow',line)}
